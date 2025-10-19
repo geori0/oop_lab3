@@ -17,31 +17,22 @@ FetchContent_Declare(
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
-add_library(figure_lib src/figure.cpp)
-target_include_directories(figure_lib PUBLIC ${PROJECT_SOURCE_DIR}/include)
+add_library(figures_lib
+    src/hexagon.cpp
+    src/rhombus.cpp
+    src/pentagon.cpp
+)
+target_include_directories(figures_lib PUBLIC ${PROJECT_SOURCE_DIR}/include)
 
 add_library(array_lib src/array.cpp)
 target_include_directories(array_lib PUBLIC ${PROJECT_SOURCE_DIR}/include)
-target_link_libraries(array_lib PUBLIC figure_lib)
-
-add_library(hexagon_lib src/hexagon.cpp)
-target_include_directories(hexagon_lib PUBLIC ${PROJECT_SOURCE_DIR}/include)
-target_link_libraries(hexagon_lib PUBLIC figure_lib)
-
-add_library(rhombus_lib src/rhombus.cpp)
-target_include_directories(rhombus_lib PUBLIC ${PROJECT_SOURCE_DIR}/include)
-target_link_libraries(rhombus_lib PUBLIC figure_lib)
-
-add_library(pentagon_lib src/pentagon.cpp)
-target_include_directories(pentagon_lib PUBLIC ${PROJECT_SOURCE_DIR}/include)
-target_link_libraries(pentagon_lib PUBLIC figure_lib)
+target_link_libraries(array_lib PUBLIC figures_lib)
 
 add_executable(lab3 src/main.cpp)
-target_link_libraries(lab3 array_lib rhombus_lib pentagon_lib hexagon_lib figure_lib)
+target_link_libraries(lab3 array_lib figures_lib)
 
 enable_testing()
-
 add_executable(tests test/tests.cpp)
-target_link_libraries(tests array_lib rhombus_lib pentagon_lib hexagon_lib figure_lib gtest_main)
+target_link_libraries(tests array_lib figures_lib gtest_main)
 
 add_test(NAME MyProjectTests COMMAND tests)

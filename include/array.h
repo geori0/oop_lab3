@@ -2,10 +2,6 @@
 
 #include "figure.h"
 
-#include <cstddef>
-#include <initializer_list>
-#include <string>
-
 class Array {
 public:
   Array();
@@ -14,8 +10,8 @@ public:
   ~Array() noexcept;
 
   void Resize(size_t new_size);
-  Figure * getItem(size_t i) const;
-  void PushItem(Figure * t);
+  Figure *getItem(size_t i) const;
+  void PushItem(Figure *t);
   void PopItem();
   size_t getSize() const;
   double TotalArea();

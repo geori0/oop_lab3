@@ -1,10 +1,8 @@
 #include "array.h"
-#include "figure.h"
 
-#include <cstddef>
 #include <iostream>
-#include <ostream>
-#include <stdexcept>
+
+#include "figure.h"
 
 Array::Array() : size_array(0), capacity(1) {
   data_array = new Figure *[capacity];
@@ -14,7 +12,7 @@ Array::Array(const Array &other)
     : size_array(other.size_array), capacity(other.capacity) {
   data_array = new Figure *[size_array];
   for (size_t i = 0; i < size_array; ++i) {
-    data_array[i] = other.data_array[i];
+    data_array[i] = other.data_array[i]->clone();
   }
 }
 
@@ -26,7 +24,7 @@ Array::Array(Array &&other) noexcept
   other.capacity = 0;
 }
 
-Figure * Array::getItem(size_t i) const {
+Figure *Array::getItem(size_t i) const {
   if (i >= size_array) {
     throw std::out_of_range("Ошибка index out range");
   }
@@ -45,7 +43,7 @@ void Array::Resize(size_t new_size) {
   data_array = new_data;
 }
 
-void Array::PushItem(Figure * t) {
+void Array::PushItem(Figure *t) {
   if (capacity == size_array) {
     Resize(capacity * 2);
   }
@@ -53,15 +51,17 @@ void Array::PushItem(Figure * t) {
 }
 
 void Array::PopItem() {
-  if (size_array) {
-    --size_array;
+  if (!(size_array)) {
+    throw std::out_of_range(" Ошибка Cannot pop from empty array");
   }
+  --size_array;
 }
 
 void Array::PrintFigures() {
-  for (size_t i = 0;i < size_array; ++i) {
+  for (size_t i = 0; i < size_array; ++i) {
     std::cout << *data_array[i] << std::endl;
-    std::cout << "Центр: ("<<  data_array[i]->getGeomitricCenter().x << ", " << data_array[i]->getGeomitricCenter().y << ")" << std::endl;
+    std::cout << "Центр: (" << data_array[i]->getGeomitricCenter().x << ", "
+              << data_array[i]->getGeomitricCenter().y << ")" << std::endl;
     std::cout << "Площадь: " << double(*data_array[i]) << std::endl;
   }
 }
@@ -80,11 +80,10 @@ void Array::DeleteFigure(size_t idx) {
   }
   delete data_array[idx];
   for (size_t i = idx; i < size_array - 1; ++i) {
-    data_array[i] = data_array[i+1];
+    data_array[i] = data_array[i + 1];
   }
   --size_array;
 }
-
 
 Array::~Array() noexcept {
   for (size_t i = 0; i < size_array; ++i) {
