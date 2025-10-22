@@ -93,5 +93,5 @@ TEST(ArrayTest, AllOperations) {
   ASSERT_NEAR(arr.TotalArea(), hexagon_area, 1e-3);
 
   ASSERT_THROW(arr.DeleteFigure(10), std::out_of_range);
-  ASSERT_THROW(arr.getItem(10), std::out_of_range);
+  ASSERT_THROW(arr[10], std::out_of_range);
 }

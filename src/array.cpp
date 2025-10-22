@@ -24,13 +24,6 @@ Array::Array(Array &&other) noexcept
   other.capacity = 0;
 }
 
-Figure *Array::getItem(size_t i) const {
-  if (i >= size_array) {
-    throw std::out_of_range("Ошибка index out range");
-  }
-  return data_array[i];
-}
-
 size_t Array::getSize() const { return size_array; }
 
 void Array::Resize(size_t new_size) {
@@ -41,6 +34,20 @@ void Array::Resize(size_t new_size) {
   }
   delete[] data_array;
   data_array = new_data;
+}
+
+Figure *Array::operator[](size_t i) {
+  if (i >= size_array) {
+    throw std::out_of_range("Ошибка index out of range");
+  }
+  return data_array[i];
+}
+
+const Figure *Array::operator[](size_t i) const {
+  if (i >= size_array) {
+    throw std::out_of_range("Ошибка index out of range");
+  }
+  return data_array[i];
 }
 
 void Array::PushItem(Figure *t) {

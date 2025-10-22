@@ -10,7 +10,8 @@ public:
   ~Array() noexcept;
 
   void Resize(size_t new_size);
-  Figure *getItem(size_t i) const;
+  Figure *operator[](size_t i);
+  const Figure *operator[](size_t i) const;
   void PushItem(Figure *t);
   void PopItem();
   size_t getSize() const;
